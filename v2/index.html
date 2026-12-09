@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medellín Gourmet — Presentación del sitio web</title>
+<meta name="theme-color" content="#242429">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300..900&display=swap">
+<style>
+  :root {
+    --ink: #242429;
+    --yellow: #FFDA22;
+    --bg: #F5F5F3;
+    --card: #FDFDFB;
+    --muted: #5F5F6B;
+    --line: #E2E2DE;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Red Hat Display', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  /* Portada */
+  .hero { background: var(--ink); color: #F5F5F3; padding: 56px 0 40px; }
+  .pill {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .hero h1 {
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 18px 0 14px;
+  }
+  .hero h1 b { font-weight: 800; }
+  .hero .lead { color: #C9C9CF; font-size: 18px; }
+  .hero .shot { margin-top: 32px; box-shadow: 0 20px 50px rgba(0,0,0,.45); border: 0; }
+
+  /* Recorrido */
+  .tour { padding: 40px 0 8px; }
+  .tour h2, .block h2 {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+  }
+  .tour h2 b, .block h2 b { font-weight: 800; }
+  .tour ol { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 12px; }
+  .tour li {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 16px;
+  }
+  .tour a { color: inherit; text-decoration: none; display: contents; }
+  .num {
+    flex: none;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.3;
+    padding: 4px 10px;
+    border-radius: 10px;
+  }
+  .tour strong { display: block; font-size: 18px; line-height: 1.3; }
+  .tour span.desc { color: var(--muted); font-size: 15px; }
+
+  /* Bloques de cada pantalla */
+  .block { padding: 40px 0 8px; scroll-margin-top: 12px; }
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1905 / 891;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 14px 36px rgba(36,36,41,.12);
+  }
+  .block .shot-link { display: block; margin-top: 20px; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+  .points { list-style: none; padding: 0; margin-top: 20px; display: grid; gap: 10px; }
+  .points li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--yellow);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .points strong { display: block; font-size: 18px; line-height: 1.3; }
+  .points span { display: block; color: var(--muted); font-size: 16px; margin-top: 2px; }
+  .divider { height: 1px; background: var(--line); margin-top: 40px; }
+
+  /* Próximos pasos */
+  .next { background: var(--yellow); padding: 44px 0; margin-top: 48px; }
+  .next .pill { background: var(--ink); color: var(--yellow); }
+  .next h2 { font-size: 36px; font-weight: 300; line-height: 1.1; margin-top: 12px; letter-spacing: -0.02em; }
+  .next h2 b { font-weight: 800; }
+  .steps { list-style: none; padding: 0; margin-top: 20px; }
+  .steps li { border-top: 2px solid var(--ink); padding: 16px 0; display: flex; gap: 14px; }
+  .steps .n { font-weight: 800; font-size: 20px; line-height: 1.3; flex: none; width: 32px; }
+  .steps strong { display: block; font-size: 20px; line-height: 1.3; }
+  .steps span { display: block; color: #3A3A2E; font-size: 16px; }
+
+  /* Cierre */
+  .end { background: var(--ink); color: #F5F5F3; text-align: center; padding: 56px 0 64px; }
+  .end h2 { color: var(--yellow); font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+  .end p { font-size: 20px; font-weight: 300; margin-top: 10px; }
+  .end a {
+    display: inline-block; margin-top: 28px;
+    color: var(--ink); background: var(--yellow);
+    font-weight: 700; font-size: 15px; text-decoration: none;
+    padding: 12px 20px; border-radius: 999px;
+  }
+
+  @media (min-width: 760px) {
+    body { font-size: 18px; }
+    .hero h1 { font-size: 72px; }
+    .tour h2, .block h2 { font-size: 40px; }
+  }
+  /* Versión 2: capturas protagonistas, de borde a borde */
+  .hero { padding-bottom: 0; }
+  .block .shot-link, .hero .shot-link {
+    position: relative;
+    display: block;
+    margin: 22px -20px 0;
+  }
+  .hero .shot-link { margin-top: 32px; }
+  .block .shot, .hero .shot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .hero .shot, .block .shot.wide { aspect-ratio: 4 / 3; }
+  .shot-link::after {
+    content: "Ver completa ↗";
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    background: rgba(36, 36, 41, .82);
+    color: #F5F5F3;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .block { padding-top: 48px; }
+  .block h2 { font-size: 34px; }
+  @media (min-width: 760px) {
+    .wrap { max-width: 1080px; }
+    .block .shot-link, .hero .shot-link { margin: 28px 0 0; }
+    .block .shot, .hero .shot {
+      aspect-ratio: 1905 / 891;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(36, 36, 41, .16);
+    }
+    .hero .shot { border: 0; margin-bottom: 48px; }
+    .points { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">Nuevo sitio web</span>
+    <h1><b>Medellín</b><br>Gourmet</h1>
+    <p class="lead">Recorrido por la web del evento · Diciembre 2026</p>
+    <a class="shot-link hero-link" href="../movil/img/01-inicio-portada.webp"><img class="shot wide" src="../movil/img/01-inicio-portada.webp" style="object-position:50% 38%" alt="Portada del sitio Medellín Gourmet con el título, las fechas del evento y el buscador de restaurantes" width="1400" height="655"></a>
+  </div>
+</header>
+
+<main>
+  <section class="tour">
+    <div class="wrap">
+      <span class="pill">El recorrido</span>
+      <h2>Tres páginas, <b>una experiencia</b></h2>
+      <ol>
+        <li><a href="#portada"><span class="num">01</span><div><strong>Inicio</strong><span class="desc">Portada del evento, menús por precio, zonas, restaurantes e inscripción.</span></div></a></li>
+        <li><a href="#participantes"><span class="num">02</span><div><strong>Restaurantes participantes</strong><span class="desc">Buscador, filtros y tipos de cocina para encontrar dónde comer.</span></div></a></li>
+        <li><a href="#restaurante"><span class="num">03</span><div><strong>Página de cada restaurante</strong><span class="desc">Galería de fotos, menús detallados, características y contacto.</span></div></a></li>
+        <li><a href="#carga-masiva"><span class="num">04</span><div><strong>Administración</strong><span class="desc">Carga masiva de restaurantes desde un Excel.</span></div></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="portada">
+    <div class="wrap">
+      <span class="pill">Inicio</span>
+      <h2>La <b>portada</b></h2>
+      <a class="shot-link" href="../movil/img/01-inicio-portada.webp"><img class="shot wide" loading="lazy" src="../movil/img/01-inicio-portada.webp" style="object-position:50% 38%" alt="Portada del sitio: título Medellín Gourmet, fechas del evento, descripción del menú y buscador" width="1400" height="655"></a>
+      
+      <ul class="points">
+        <li><strong>Fechas siempre a la vista</strong><span>Del 1 de octubre al 2 de noviembre de 2026, justo debajo del nombre.</span></li>
+        <li><strong>Qué incluye el menú</strong><span>Bebidas, entrada, fuertes, postre y café, explicados en un solo párrafo.</span></li>
+        <li><strong>Buscador directo</strong><span>El comensal escribe el nombre del restaurante y llega en un clic.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="menus-zonas">
+    <div class="wrap">
+      <span class="pill">Inicio</span>
+      <h2>Menús por precio <b>y zonas</b></h2>
+      <a class="shot-link" href="../movil/img/02-inicio-menus-y-zonas.webp"><img class="shot" loading="lazy" src="../movil/img/02-inicio-menus-y-zonas.webp" style="object-position:30% 30%" alt="Sección de menús con los cuatro precios y sección de zonas con fotos de la ciudad" width="1400" height="655"></a>
+      <ul class="points">
+        <li><strong>Cuatro precios</strong><span>$89.000, $119.000, $159.000 y $209.000, cada uno con su foto.</span></li>
+        <li><strong>Un clic al listado</strong><span>Cada precio lleva a los restaurantes que ofrecen ese menú.</span></li>
+        <li><strong>¿Dónde quieres comer?</strong><span>Zonas de la ciudad con foto, para elegir por ubicación.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="restaurantes-inscripcion">
+    <div class="wrap">
+      <span class="pill">Inicio</span>
+      <h2>Restaurantes <b>e inscripción</b></h2>
+      <a class="shot-link" href="../movil/img/03-inicio-restaurantes-e-inscripcion.webp"><img class="shot" loading="lazy" src="../movil/img/03-inicio-restaurantes-e-inscripcion.webp" style="object-position:50% 62%" alt="Carrusel de logos de restaurantes y formulario amarillo de inscripción con nombre, email y celular" width="1400" height="655"></a>
+      <ul class="points">
+        <li><strong>Conoce los restaurantes</strong><span>Los logos de los participantes en movimiento, para mostrar la variedad.</span></li>
+        <li><strong>¡Inscríbete!</strong><span>Nombre, email y celular para recibir las novedades del evento.</span></li>
+        <li><strong>Base de contactos</strong><span>Cada registro suma a la lista para comunicar próximas ediciones.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="participantes">
+    <div class="wrap">
+      <span class="pill">Restaurantes participantes</span>
+      <h2>Encontrar <b>dónde comer</b></h2>
+      <a class="shot-link" href="../movil/img/04-restaurantes-participantes.webp"><img class="shot" loading="lazy" src="../movil/img/04-restaurantes-participantes.webp" style="object-position:20% 22%" alt="Página de restaurantes participantes con buscador, filtros, categorías de cocina y el inicio del listado" width="1400" height="655"></a>
+      <ul class="points">
+        <li><strong>Filtros útiles</strong><span>Por menú, zona, zona a domicilio y servicios como parqueadero o petfriendly.</span></li>
+        <li><strong>Tipos de cocina</strong><span>Americana, asiática, italiana, mexicana y más, con su ícono.</span></li>
+        <li><strong>Cuadrícula o lista</strong><span>El listado se ordena y se ve como el comensal prefiera.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="busqueda">
+    <div class="wrap">
+      <span class="pill">Restaurantes participantes</span>
+      <h2>Búsqueda <b>al instante</b></h2>
+      <a class="shot-link" href="../movil/img/05-busqueda-black-pepper.webp"><img class="shot" loading="lazy" src="../movil/img/05-busqueda-black-pepper.webp" style="object-position:14% 75%" alt="Búsqueda de Black Pepper con un resultado: tarjeta con foto, tipo de cocina parrilla y precio desde $89.000" width="1400" height="655"></a>
+      <ul class="points">
+        <li><strong>Resultados mientras escribe</strong><span>Basta con el nombre para encontrar el restaurante.</span></li>
+        <li><strong>Filtros a la vista</strong><span>La búsqueda activa aparece como etiqueta y se quita con un clic.</span></li>
+        <li><strong>Tarjeta clara</strong><span>Foto, tipo de cocina, precio desde y cuánto se ahorra.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="restaurante">
+    <div class="wrap">
+      <span class="pill">Página de cada restaurante</span>
+      <h2>La ficha <b>del restaurante</b></h2>
+      <a class="shot-link" href="../movil/img/06-restaurante-black-pepper.webp"><img class="shot" loading="lazy" src="../movil/img/06-restaurante-black-pepper.webp" style="object-position:22% 62%" alt="Página del restaurante Black Pepper con galería de fotos, precio desde $89.000, ahorro de $37.300 y botón Calificar mi experiencia" width="1400" height="655"></a>
+      <ul class="points">
+        <li><strong>Galería de fotos</strong><span>Imágenes grandes de los platos, con flechas para recorrerlas.</span></li>
+        <li><strong>Precio y ahorro</strong><span>Precio desde, precio normal y cuánto se ahorra el comensal.</span></li>
+        <li><strong>Calificar mi experiencia</strong><span>Botón para dejar una valoración, visible en su propia pestaña.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="restaurante-menus">
+    <div class="wrap">
+      <span class="pill">Página de cada restaurante</span>
+      <h2>Menús <b>y datos útiles</b></h2>
+      <a class="shot-link" href="../movil/img/07-black-pepper-menus.webp"><img class="shot" loading="lazy" src="../movil/img/07-black-pepper-menus.webp" style="object-position:28% 40%" alt="Detalle de los menús de $89.000 y $159.000 de Black Pepper, con características, contacto y tipo de cocina" width="1400" height="655"></a>
+      <ul class="points">
+        <li><strong>Menús detallados</strong><span>Entrantes, fuerte y postre de cada menú, con su descripción.</span></li>
+        <li><strong>Características</strong><span>Pet friendly, servicio a la mesa, tarjeta de crédito y tipo de cocina.</span></li>
+        <li><strong>Contacto y compartir</strong><span>Instagram del restaurante y botones para WhatsApp, Facebook y X.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="carga-masiva">
+    <div class="wrap">
+      <span class="pill">Administración</span>
+      <h2>Carga masiva <b>en minutos</b></h2>
+      <a class="shot-link" href="../movil/img/08-admin-carga-masiva.webp"><img class="shot" loading="lazy" src="../movil/img/08-admin-carga-masiva.webp" style="object-position:50% 40%" alt="Página de administración Carga masiva de restaurantes, con el paso Evento: usar un evento existente o crear uno nuevo" width="1400" height="655"></a>
+      <ul class="points">
+        <li><strong>Todo desde un Excel</strong><span>Se sube el Excel del formulario de inscripción y entran todos los restaurantes de una vez.</span></li>
+        <li><strong>Vista previa primero</strong><span>Nada se guarda hasta confirmar, así se revisa antes de publicar.</span></li>
+        <li><strong>Evento nuevo o existente</strong><span>Se crea con sus fechas y lo que incluye, o se usa uno ya creado para subir las fotos.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="next">
+    <div class="wrap">
+      <span class="pill">Siguiente etapa</span>
+      <h2>Próximos <b>pasos</b></h2>
+      <ol class="steps">
+        <li><span class="n">01</span><div><strong>Sus comentarios</strong><span>Revisamos juntos este recorrido y anotamos los ajustes.</span></div></li>
+        <li><span class="n">02</span><div><strong>Contenido final</strong><span>Fotos, logos y menús de cada restaurante participante.</span></div></li>
+        <li><span class="n">03</span><div><strong>Publicación</strong><span>Salida al aire del sitio: 15 de enero de 2027.</span></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <h2>¡Gracias!</h2>
+    <p>¿Preguntas o comentarios?</p>
+    <a href="../?completa">Ver en formato presentación</a>
+  </div>
+</footer>
+
+</body>
+</html>
